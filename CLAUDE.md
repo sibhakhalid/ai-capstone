@@ -17,3 +17,7 @@
 - Suggest improvements before generating code.
 - Follow best practices.
 - Keep responses concise and maintainable.
+- Write clean and maintainable code.
+## Additional Guidelines
+
+- Write clean and maintainable code.
