@@ -1,7 +1,7 @@
 # AI Capstone Project
 
 ## Overview
-This repository contains my AI Capstone project for learning AI-assisted software development.
+This repository documents my AI Capstone project, focused on building practical software development skills through AI-assisted workflows, version control, and project delivery.
 
 ## Tech Stack
 - Node.js
