@@ -17,3 +17,6 @@ This repository contains my AI Capstone project for learning AI-assisted softwar
 
 ## Author
 Sibha Khalid
+## Status
+
+Project setup completed successfully.
