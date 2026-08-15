@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get in Touch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory: #FAF6EF;
+    --paper: #F3ECE1;
+    --charcoal: #2A2622;
+    --plum: #4A2E3A;
+    --brass: #B08B4F;
+    --brass-soft: #D9C39C;
+    --line: rgba(42,38,34,0.14);
+    --error: #A0433A;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: 'Work Sans', sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding: 48px 20px;
+  }
+
+  .wrap{
+    width:100%;
+    max-width: 880px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    display:grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    overflow:hidden;
+    box-shadow: 0 30px 60px -30px rgba(42,38,34,0.25);
+  }
+
+  @media (max-width: 720px){
+    .wrap{ grid-template-columns: 1fr; }
+  }
+
+  /* Left panel */
+  .intro{
+    background: var(--plum);
+    color: var(--ivory);
+    padding: 56px 44px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+  }
+
+  .intro::before{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    background: radial-gradient(circle at 15% 15%, rgba(176,139,79,0.18), transparent 55%);
+    pointer-events:none;
+  }
+
+  .eyebrow{
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass-soft);
+    margin: 0 0 18px;
+    font-weight: 500;
+  }
+
+  .intro h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(32px, 4vw, 42px);
+    line-height: 1.15;
+    margin: 0 0 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .intro p{
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(250,246,239,0.72);
+    max-width: 34ch;
+    margin:0;
+  }
+
+  .signature{
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(250,246,239,0.18);
+    font-size: 13px;
+    color: rgba(250,246,239,0.6);
+    display:flex;
+    flex-direction:column;
+    gap: 6px;
+  }
+
+  .signature a{
+    color: var(--brass-soft);
+    text-decoration:none;
+    border-bottom: 1px solid rgba(217,195,156,0.4);
+    padding-bottom: 1px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .signature a:hover{ color: var(--ivory); border-color: var(--ivory); }
+
+  /* Form panel */
+  form{
+    padding: 56px 48px;
+    display:flex;
+    flex-direction:column;
+    gap: 22px;
+  }
+
+  .field{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .field label{
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(42,38,34,0.55);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .field input,
+  .field textarea{
+    font-family: 'Work Sans', sans-serif;
+    font-size: 15.5px;
+    color: var(--charcoal);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    padding: 8px 2px 12px;
+    outline: none;
+    transition: border-color 0.25s ease;
+    resize: none;
+  }
+
+  .field textarea{ min-height: 88px; line-height: 1.6; }
+
+  .field input:focus,
+  .field textarea:focus{
+    border-bottom-color: var(--brass);
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder{
+    color: rgba(42,38,34,0.32);
+  }
+
+  .field .msg{
+    font-size: 12.5px;
+    color: var(--error);
+    margin-top: 6px;
+    min-height: 14px;
+    opacity:0;
+    transform: translateY(-2px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .field.invalid .msg{ opacity:1; transform: translateY(0); }
+  .field.invalid input,
+  .field.invalid textarea{ border-bottom-color: var(--error); }
+
+  .row{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    margin-top: 8px;
+  }
+
+  button{
+    font-family: 'Work Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--ivory);
+    background: var(--charcoal);
+    border: none;
+    padding: 14px 30px;
+    border-radius: 2px;
+    cursor:pointer;
+    transition: background 0.25s ease, transform 0.15s ease;
+  }
+
+  button:hover{ background: var(--plum); }
+  button:active{ transform: translateY(1px); }
+
+  button:disabled{
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .hint{
+    font-size: 12.5px;
+    color: rgba(42,38,34,0.5);
+  }
+
+  .status{
+    font-size: 13.5px;
+    margin-top: 4px;
+    min-height: 18px;
+  }
+  .status.success{ color: #3D5C42; }
+  .status.error{ color: var(--error); }
+
+  .success-view{
+    display:none;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    height:100%;
+    gap: 14px;
+  }
+
+  .success-view.active{ display:flex; }
+  form.hidden{ display:none; }
+
+  .success-view .check{
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--brass);
+    display:flex; align-items:center; justify-content:center;
+    color: var(--brass);
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .success-view h2{
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 24px;
+    margin: 0;
+  }
+
+  .success-view p{
+    font-size: 14.5px;
+    color: rgba(42,38,34,0.62);
+    margin: 0;
+    max-width: 32ch;
+    line-height: 1.6;
+  }
+
+  .success-view button{
+    margin-top: 10px;
+    background: transparent;
+    color: var(--charcoal);
+    border: 1px solid var(--line);
+  }
+  .success-view button:hover{ background: rgba(42,38,34,0.05); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="intro">
+    <div>
+      <p class="eyebrow">Get in touch</p>
+      <h1>Have a project in mind?<br>Let's talk about it.</h1>
+      <p>Whether it's a question, a collaboration, or just an idea worth discussing — I read every message and reply personally, usually within a couple of days.</p>
+    </div>
+    <div class="signature">
+      <span>Prefer email?</span>
+      <a href="mailto:hello@example.com">hello@example.com</a>
+    </div>
+  </div>
+
+  <div style="position:relative;">
+    <form id="contactForm" novalidate>
+      <div class="field" data-field="name">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name">
+        <div class="msg">Please enter your name.</div>
+      </div>
+
+      <div class="field" data-field="email">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+        <div class="msg">Please enter a valid email address.</div>
+      </div>
+
+      <div class="field" data-field="subject">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="What's this about?">
+        <div class="msg">Please add a subject.</div>
+      </div>
+
+      <div class="field" data-field="message">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Tell me a bit about what you have in mind..."></textarea>
+        <div class="msg">Please write a short message.</div>
+      </div>
+
+      <div class="row">
+        <span class="hint">Fields marked are required</span>
+        <button type="submit" id="submitBtn">Send message</button>
+      </div>
+      <div class="status" id="status"></div>
+    </form>
+
+    <div class="success-view" id="successView">
+      <div class="check">&#10003;</div>
+      <h2>Message sent</h2>
+      <p>Thanks for reaching out — I'll get back to you within a couple of days.</p>
+      <button type="button" id="resetBtn">Send another message</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const statusEl = document.getElementById('status');
+  const submitBtn = document.getElementById('submitBtn');
+  const successView = document.getElementById('successView');
+  const resetBtn = document.getElementById('resetBtn');
+
+  function validate(){
+    let valid = true;
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const subject = form.subject.value.trim();
+    const message = form.message.value.trim();
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    toggleField('name', name.length > 0);
+    toggleField('email', emailRe.test(email));
+    toggleField('subject', subject.length > 0);
+    toggleField('message', message.length > 3);
+
+    valid = name.length > 0 && emailRe.test(email) && subject.length > 0 && message.length > 3;
+    return valid;
+  }
+
+  function toggleField(fieldName, isValid){
+    const fieldEl = form.querySelector(`[data-field="${fieldName}"]`);
+    fieldEl.classList.toggle('invalid', !isValid);
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusEl.textContent = '';
+    statusEl.className = 'status';
+
+    if(!validate()){
+      statusEl.textContent = 'Please fix the highlighted fields.';
+      statusEl.classList.add('error');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    // Replace this block with a real submission call
+    // (e.g. fetch to your backend, Formspree, EmailJS, etc.)
+    try{
+      await new Promise(resolve => setTimeout(resolve, 900));
+
+      form.classList.add('hidden');
+      successView.classList.add('active');
+    } catch(err){
+      statusEl.textContent = 'Something went wrong. Please try again.';
+      statusEl.classList.add('error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send message';
+    }
+  });
+
+  // Clear invalid state as the user types
+  ['name','email','subject','message'].forEach(name => {
+    form[name].addEventListener('input', () => {
+      form.querySelector(`[data-field="${name}"]`).classList.remove('invalid');
+    });
+  });
+
+  resetBtn.addEventListener('click', () => {
+    form.reset();
+    successView.classList.remove('active');
+    form.classList.remove('hidden');
+    statusEl.textContent = '';
+  });
+</script>
+
+</body>
+</html>
